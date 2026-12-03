@@ -5,7 +5,11 @@ QBITTORRENT_HOST = "http://qbittorrent:8080"
 
 
 def _client(ctx):
-    return ApiClient(ctx.config.service_url("qui"))
+    # qui rejects cookie-authenticated mutations without X-Requested-With
+    # (CSRF guard): "403 Missing X-Requested-With header".
+    return ApiClient(
+        ctx.config.service_url("qui"), headers={"X-Requested-With": "XMLHttpRequest"}
+    )
 
 
 def _login(client, username, password):

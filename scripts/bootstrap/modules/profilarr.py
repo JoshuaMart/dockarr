@@ -1,15 +1,37 @@
+import os
+
 from ..core.http import ApiClient
 from ..core.registry import Module
+
+
+def _origin():
+    # Must match the ORIGIN env set on the container in docker-compose.yml.
+    domain = os.environ.get("DOCKARR_DOMAIN") or "dockarr.local"
+    return f"https://profilarr.{domain}"
 
 
 def _client(ctx):
     base = ctx.config.service_url("profilarr")
     # Profilarr uses SvelteKit form actions: form-encoded body + the
-    # x-sveltekit-action header, with an Origin matching the app (CSRF).
-    return ApiClient(base, headers={"x-sveltekit-action": "true", "Origin": base})
+    # x-sveltekit-action header. Its CSRF check compares Origin against the
+    # ORIGIN env, i.e. the external Caddy URL, not the host port we talk to.
+    return ApiClient(
+        base, headers={"x-sveltekit-action": "true", "Origin": _origin()}
+    )
+
+
+def _keep_session(client):
+    # ORIGIN is https, so the session cookie comes back `Secure` and requests
+    # would never resend it over the plain-http host port. Re-store it unsecured.
+    jar = client.session.cookies
+    for cookie in list(jar):
+        if cookie.name == "session" and cookie.secure:
+            jar.clear(cookie.domain, cookie.path, cookie.name)
+            jar.set("session", cookie.value, domain=cookie.domain, path=cookie.path)
 
 
 def _logged_in(client):
+    _keep_session(client)
     return "session" in client.session.cookies.get_dict()
 
 
