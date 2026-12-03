@@ -42,7 +42,7 @@ else to configure.
 
 If you accepted **Profilarr FR** at first run, a curated French database is
 cloned and its chosen quality profile (plus custom formats, naming and delay
-profiles) is synced to Radarr and Sonarr, and Seerr defaults to it. Otherwise
+profiles) is synced to Radarr and Sonarr (see the naming note below), and Seerr defaults to it. Otherwise
 Radarr/Sonarr keep their built-in `Any` profile and you can curate profiles
 yourself in Profilarr (`:6868`).
 
@@ -83,12 +83,15 @@ Existing libraries are migrated: any item still in an old-style folder is
 renamed in place. That is a `rename()` on the same filesystem, so hardlinks
 survive and torrents keep seeding.
 
-!!! warning "Profilarr can overwrite the naming"
-    The naming config is also owned by Profilarr's **Media Management** sync,
-    which pushes the Plex convention. Bootstrap runs after it, so a full
-    `make bootstrap` ends up correct. But if you trigger a Media Management
-    sync by hand from the Profilarr UI, re-run `make bootstrap m=jellyfin-connect`
-    afterwards.
+!!! note "Profilarr's Media Management sync"
+    Profilarr's **Media Management** sync can push naming too, so `profilarr-fr`
+    leaves it a Jellyfin-safe selection: Radarr uses the French DB's
+    `Radarr / Jellyfin-Emby` preset (same `[tmdbid-…]` folder), and Sonarr has
+    no naming selected (the `Sonarr` preset, still in `{tvdb-…}`, is pushed once
+    at install for the file format, then deselected). Re-syncing by hand from
+    the Profilarr UI is therefore safe. Don't pick a Plex-style naming preset
+    there; if you did, re-run `make bootstrap m=profilarr-fr` then
+    `make bootstrap m=jellyfin-connect`.
 
 ## Internal networking
 

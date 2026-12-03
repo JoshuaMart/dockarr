@@ -43,7 +43,7 @@ d'autre à configurer.
 
 Si vous avez accepté **Profilarr FR** au premier lancement, une base FR curatée
 est clonée et son profil de qualité choisi (plus custom formats, nommage et
-delay profiles) est synchronisé vers Radarr et Sonarr, et Seerr l'utilise par
+delay profiles) est synchronisé vers Radarr et Sonarr (voir la note sur le nommage plus bas), et Seerr l'utilise par
 défaut. Sinon, Radarr/Sonarr gardent leur profil intégré `Any` et vous pouvez
 curer vos profils vous-même dans Profilarr (`:6868`).
 
@@ -88,11 +88,15 @@ dossier à l'ancien format est renommée sur place. C'est un `rename()` sur le m
 système de fichiers, les hardlinks survivent et les torrents continuent de
 seeder.
 
-!!! warning "Profilarr peut écraser le nommage"
-    La configuration de nommage appartient aussi au sync **Media Management** de
-    Profilarr, qui pousse la convention Plex. Le bootstrap passe après lui, donc
-    un `make bootstrap` complet finit correct. Mais si vous déclenchez un sync
-    Media Management à la main depuis l'UI Profilarr, rejouez ensuite
+!!! note "Le sync Media Management de Profilarr"
+    Le sync **Media Management** de Profilarr peut aussi pousser le nommage :
+    `profilarr-fr` y laisse donc une sélection compatible Jellyfin. Radarr
+    utilise le preset `Radarr / Jellyfin-Emby` de la base FR (même dossier
+    `[tmdbid-…]`), et Sonarr n'a aucun nommage sélectionné (le preset `Sonarr`,
+    encore en `{tvdb-…}`, est poussé une fois à l'installation pour le format des
+    fichiers, puis désélectionné). Resynchroniser à la main depuis l'UI
+    Profilarr est donc sans risque. N'y choisissez pas de preset de nommage au
+    format Plex ; si c'est fait, relancez `make bootstrap m=profilarr-fr` puis
     `make bootstrap m=jellyfin-connect`.
 
 ## Réseau interne

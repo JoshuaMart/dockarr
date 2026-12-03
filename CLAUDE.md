@@ -85,3 +85,10 @@ with the HTTP status + `resp.text[:200]` on failure; report progress with
 - Profilarr's SvelteKit form actions reject cross-origin POSTs ("Request
   blocked: origin mismatch") behind Caddy unless its `ORIGIN` env matches the
   external URL — set to `https://profilarr.${DOCKARR_DOMAIN}` in compose.
+  The bootstrap must send that same `Origin`, and the session cookie then
+  comes back `Secure`, so `modules/profilarr.py` re-stores it unsecured to
+  reuse it over the plain-http host port.
+- Profilarr's Media Management sync pushes naming: `profilarr-fr` keeps Radarr
+  on the `Radarr / Jellyfin-Emby` preset and Sonarr on no naming, so a manual
+  sync from the UI can't bring back `{tmdb-…}`/`{tvdb-…}` folders.
+- qui rejects cookie-authenticated calls without `X-Requested-With` (403).
