@@ -43,6 +43,12 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
       "allowedVersions": "<6"
+    },
+    {
+      "description": "Jellyfin 12+ is only tagged <major>.<minor>ubu<ubuntu>-ls<build> by linuxserver (no bare 12.x tag); parse that format so Renovate keeps tracking it",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["lscr.io/linuxserver/jellyfin"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?ubu(?<compatibility>\\d+)-ls(?<build>\\d+)$"
     }
   ]
 }
