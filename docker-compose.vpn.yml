@@ -13,7 +13,7 @@
 
 services:
   gluetun:
-    image: qmcgaw/gluetun:latest@sha256:80faf355d0449c1074db78fdde44601cacf177f00e00f200cc315d0a9fcebd83
+    image: qmcgaw/gluetun:latest@sha256:c68dedb689c7630c0caf03ef39f1a608292e44b68ea577a9932b7c2f7feaf863
     container_name: gluetun
     cap_add:
       - NET_ADMIN
